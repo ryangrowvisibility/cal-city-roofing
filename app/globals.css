@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+:root {
+  --ink: oklch(0.13 0.005 85);
+  --ink-2: oklch(0.22 0.008 85);
+  --paper: oklch(0.97 0.005 85);
+  --paper-2: oklch(0.92 0.01 85);
+  --hv: oklch(0.75 0.185 55);
+  --caution: oklch(0.88 0.18 96);
+  --stop: oklch(0.58 0.22 25);
+  --line: oklch(0.38 0.01 85);
+}
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-hv: var(--hv);
+  --color-caution: var(--caution);
+  --color-stop: var(--stop);
+  --color-line: var(--line);
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+  --font-mono: var(--font-mono);
+}
+
+html {
+  background: var(--ink) !important;
+  color: var(--paper);
+}
+
+body {
+  background: var(--ink) !important;
+  color: var(--paper);
+  font-family: var(--font-body), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 12px;
+  z-index: 999;
+  background: var(--caution);
+  color: var(--ink);
+  padding: 8px 14px;
+  font-size: 12px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+.skip-link:focus { left: 12px; }
+
+.hazard {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--caution) 0,
+    var(--caution) 18px,
+    var(--ink) 18px,
+    var(--ink) 36px
+  );
+}
+
+.ticker {
+  display: flex;
+  gap: 3rem;
+  animation: slide 40s linear infinite;
+  white-space: nowrap;
+}
+@keyframes slide {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.plate {
+  font-family: var(--font-mono);
+  letter-spacing: 0.08em;
+  border: 2px solid currentColor;
+  padding: 4px 10px;
+  display: inline-block;
+}
+
+.grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 3px 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker { animation: none !important; }
+}
